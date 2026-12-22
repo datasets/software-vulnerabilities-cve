@@ -110,4 +110,4 @@ quarter,year,quarter_number,cves,rejected,cves_with_rejected,complete
 2026-Q1,2026,1,15151,1104,16255,true
 2026-Q2,2026,2,20687,184,20871,true
 2026-Q3,2026,3,36946,766,37712,true
-2026-Q4,2026,4,51445,1095,52540,false
+2026-Q4,2026,4,51445,1109,52554,false
