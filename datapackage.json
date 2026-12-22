@@ -67,7 +67,7 @@
           {
             "name": "cves",
             "type": "integer",
-            "description": "CVEs first listed in the National Vulnerability Database in the period and not rejected since. The figure to use for most purposes.",
+            "description": "CVEs first listed in the National Vulnerability Database in the period and not marked rejected. The figure to use for most purposes.",
             "constraints": {
               "minimum": 0
             }
@@ -75,7 +75,7 @@
           {
             "name": "rejected",
             "type": "integer",
-            "description": "CVEs listed in the period and rejected later, for example as duplicates or not real flaws.",
+            "description": "CVE numbers listed in the period and marked rejected: reserved but never used, duplicates, or not real flaws.",
             "constraints": {
               "minimum": 0
             }
@@ -130,7 +130,7 @@
           {
             "name": "cves",
             "type": "integer",
-            "description": "CVEs first listed in the National Vulnerability Database in the period and not rejected since. The figure to use for most purposes.",
+            "description": "CVEs first listed in the National Vulnerability Database in the period and not marked rejected. The figure to use for most purposes.",
             "constraints": {
               "minimum": 0
             }
@@ -138,7 +138,7 @@
           {
             "name": "rejected",
             "type": "integer",
-            "description": "CVEs listed in the period and rejected later, for example as duplicates or not real flaws.",
+            "description": "CVE numbers listed in the period and marked rejected: reserved but never used, duplicates, or not real flaws.",
             "constraints": {
               "minimum": 0
             }
@@ -164,7 +164,7 @@
     {
       "name": "cves-per-year",
       "title": "Published software flaws jumped from 48,000 in 2025 to 124,000 in 2026",
-      "description": "Security flaws given a public CVE number each year, leaving out those rejected later. 2026 runs to 22 December. The count passed 10,000 a year for the first time in 2017 and has set a record every year since. It shows how many flaws are found and listed, not how many exist or how serious they are.",
+      "description": "Security flaws given a public CVE number each year, leaving out rejected numbers. 2026 runs to 22 December. The count passed 10,000 a year for the first time in 2017 and has set a record every year since. It shows how many flaws are found and listed, not how many exist or how serious they are.",
       "resources": [
         "annual"
       ],
@@ -261,7 +261,7 @@
     {
       "name": "cves-per-quarter",
       "title": "The last quarter of 2026 brought 51,000 new CVEs, more than the whole of 2025",
-      "description": "Security flaws published in each quarter since 2020, leaving out those rejected later. The last bar runs from October to 22 December 2026; all of 2025 had 48,000. The number a quarter took more than four years to double, from about 5,000 in early 2020 to 11,000 in late 2024, then more than tripled within 2026.",
+      "description": "Security flaws published in each quarter since 2020, leaving out rejected numbers. The last bar runs from October to 22 December 2026; all of 2025 had 48,000. The number a quarter took about four years to double, from about 5,000 in early 2020 to 11,000 or so by late 2024, then more than tripled within 2026.",
       "resources": [
         "quarterly"
       ],
