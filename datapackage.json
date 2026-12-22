@@ -1,0 +1,364 @@
+{
+  "name": "software-vulnerabilities-cve",
+  "title": "Software Vulnerabilities (CVEs) Published per Year",
+  "description": "Security flaws in software and hardware given a public CVE number, by year and quarter since 1999. About 124,000 were published in 2026 up to 22 December, more than two and a half times as many as in 2025.",
+  "keywords": [
+    "cve statistics",
+    "cves per year",
+    "number of cves by year",
+    "software vulnerabilities",
+    "cybersecurity statistics",
+    "vulnerabilities published",
+    "national vulnerability database",
+    "nvd",
+    "cve count 2026"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Public Domain",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US National Institute of Standards and Technology, NVD CVE API 2.0 (counted by DataHub)",
+      "path": "https://nvd.nist.gov/developers/vulnerabilities"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 150,
+    "gate": {
+      "minRows": 28,
+      "key": "year",
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/quarterly.csv": {
+          "minRows": 112,
+          "key": "quarter",
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/annual.csv",
+      "name": "annual",
+      "title": "CVEs published, one row per year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year the CVE was first listed in the National Vulnerability Database."
+          },
+          {
+            "name": "cves",
+            "type": "integer",
+            "description": "CVEs first listed in the National Vulnerability Database in the period and not rejected since. The figure to use for most purposes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "rejected",
+            "type": "integer",
+            "description": "CVEs listed in the period and rejected later, for example as duplicates or not real flaws.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cves_with_rejected",
+            "type": "integer",
+            "description": "All CVEs listed in the period, rejected ones included.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "complete",
+            "type": "boolean",
+            "description": "false if the year was not over when the counts were read."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/quarterly.csv",
+      "name": "quarterly",
+      "title": "CVEs published, one row per quarter",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "quarter"
+        ],
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Quarter, such as 2026-Q4."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "quarter_number",
+            "type": "integer",
+            "description": "Quarter of the year, 1 to 4.",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          {
+            "name": "cves",
+            "type": "integer",
+            "description": "CVEs first listed in the National Vulnerability Database in the period and not rejected since. The figure to use for most purposes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "rejected",
+            "type": "integer",
+            "description": "CVEs listed in the period and rejected later, for example as duplicates or not real flaws.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cves_with_rejected",
+            "type": "integer",
+            "description": "All CVEs listed in the period, rejected ones included.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "complete",
+            "type": "boolean",
+            "description": "false if the quarter was not over when the counts were read."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "cves-per-year",
+      "title": "Published software flaws jumped from 48,000 in 2025 to 124,000 in 2026",
+      "description": "Security flaws given a public CVE number each year, leaving out those rejected later. 2026 runs to 22 December. The count passed 10,000 a year for the first time in 2017 and has set a record every year since. It shows how many flaws are found and listed, not how many exist or how serious they are.",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.cves)",
+            "as": "n"
+          },
+          {
+            "calculate": "datum.n / 1000",
+            "as": "k"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "grid": false,
+              "labelExpr": "(toNumber(datum.value) % 5 === 0 || toNumber(datum.value) === 2026) ? datum.label : ''",
+              "ticks": false
+            }
+          },
+          "y": {
+            "field": "k",
+            "type": "quantitative",
+            "title": "CVEs published in the year (thousands)",
+            "axis": {
+              "format": "d",
+              "tickCount": 7
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.yr >= 2026",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "type": "quantitative",
+                  "format": "d"
+                },
+                {
+                  "field": "n",
+                  "title": "CVEs published",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2017 || datum.yr >= 2024"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -9,
+              "fontSize": 13
+            },
+            "encoding": {
+              "text": {
+                "field": "k",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cves-per-quarter",
+      "title": "The last quarter of 2026 brought 51,000 new CVEs, more than the whole of 2025",
+      "description": "Security flaws published in each quarter since 2020, leaving out those rejected later. The last bar runs from October to 22 December 2026; all of 2025 had 48,000. The number a quarter took more than four years to double, from about 5,000 in early 2020 to 11,000 in late 2024, then more than tripled within 2026.",
+      "resources": [
+        "quarterly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 2020"
+          },
+          {
+            "calculate": "toNumber(datum.cves)",
+            "as": "n"
+          },
+          {
+            "calculate": "datum.n / 1000",
+            "as": "k"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "quarter",
+            "type": "ordinal",
+            "sort": null,
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "grid": false,
+              "ticks": false,
+              "labelExpr": "slice(datum.label, 5) === 'Q1' ? slice(datum.label, 0, 4) : ''",
+              "labelAlign": "left",
+              "labelFontSize": 12,
+              "labelOverlap": false
+            }
+          },
+          "y": {
+            "field": "k",
+            "type": "quantitative",
+            "title": "CVEs published in the quarter (thousands)",
+            "axis": {
+              "format": "d",
+              "tickCount": 6
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.yr >= 2026",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "quarter",
+                  "title": "Quarter"
+                },
+                {
+                  "field": "n",
+                  "title": "CVEs published",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr >= 2026 || datum.quarter === '2025-Q4'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -9,
+              "fontSize": 13
+            },
+            "encoding": {
+              "text": {
+                "field": "k",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
