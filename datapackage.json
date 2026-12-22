@@ -1,7 +1,7 @@
 {
   "name": "software-vulnerabilities-cve",
   "title": "Software Vulnerabilities (CVEs) Published per Year",
-  "description": "Security flaws in software and hardware given a public CVE number, by year and quarter since 1999. About 124,000 were published in 2026 up to 22 December, more than two and a half times as many as in 2025.",
+  "description": "About 124,000 security flaws in software and hardware were given a public CVE number in 2026 up to 22 December, more than two and a half times as many as in 2025. CVEs published by year and quarter since 1999.",
   "keywords": [
     "cve statistics",
     "cves per year",
