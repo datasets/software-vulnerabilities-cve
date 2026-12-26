@@ -194,7 +194,7 @@
             "axis": {
               "labelAngle": 0,
               "grid": false,
-              "labelExpr": "(toNumber(datum.value) % 5 === 0 || toNumber(datum.value) === 2026) ? datum.label : ''",
+              "labelExpr": "((toNumber(datum.value) % 5 === 0 && toNumber(datum.value) !== 2025) || toNumber(datum.value) === 2026) ? datum.label : ''",
               "ticks": false
             }
           },
